@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>A SU MANERA</title>
+
+  <style>
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      background: #fff8f2;
+
+      color: #493c50;
+
+      text-align: center;
+
+      margin: 0;
+
+      padding: 20px;
+
+    }
+
+    h1 { color: #9b6ab0; font-size: 34px; }
+
+    p { font-size: 18px; }
+
+    .card {
+
+      background: white;
+
+      border-radius: 20px;
+
+      padding: 18px;
+
+      margin: 12px auto;
+
+      max-width: 500px;
+
+      box-shadow: 0 3px 12px #ddd;
+
+    }
+
+    .buttons {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 12px;
+
+    }
+
+    button {
+
+      background: #f1e4fa;
+
+      border: 2px solid #e0c8ef;
+
+      border-radius: 18px;
+
+      padding: 20px 8px;
+
+      font-size: 19px;
+
+      cursor: pointer;
+
+      color: #493c50;
+
+    }
+
+    button:active { background: #d9c0ed; }
+
+    .picture { display: block; font-size: 48px; }
+
+    .language { margin: 12px; }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1>🌈 A SU MANERA</h1>
+
+  <p>Mi voz, mis sentimientos, mi manera de comunicarme.</p>
+
+  <div class="language">
+
+    <button onclick="changeLanguage('es')">🇪🇸 Español</button>
+
+    <button onclick="changeLanguage('en')">🇺🇸 English</button>
+
+  </div>
+
+  <div class="card">
+
+    <h2 id="welcome">¿Qué quieres decir?</h2>
+
+    <div class="buttons" id="choices"></div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>🤟 Lengua de señas / Sign Language</h2>
+
+    <p>Pronto tendremos nuestra colección de señas.</p>
+
+    <button onclick="speak('Te quiero')">❤️ Te quiero</button>
+
+    <button onclick="speak('Gracias')">🙏 Gracias</button>
+
+  </div>
+
+  <script>
+
+    let language = 'es';
+
+    const words = {
+
+      es: [
+
+        ['🥛', 'Tengo sed', 'Tengo sed'],
+
+        ['🍎', 'Tengo hambre', 'Tengo hambre'],
+
+        ['🚽', 'Ir al baño', 'Quiero ir al baño'],
+
+        ['😴', 'Quiero dormir', 'Quiero dormir'],
+
+        ['💧', 'Agua', 'Quiero agua'],
+
+        ['❤️', 'Te quiero', 'Te quiero']
+
+      ],
+
+      en: [
+
+        ['🥛', 'I am thirsty', 'I am thirsty'],
+
+        ['🍎', 'I am hungry', 'I am hungry'],
+
+        ['🚽', 'Bathroom', 'I need the bathroom'],
+
+        ['😴', 'I want to sleep', 'I want to sleep'],
+
+        ['💧', 'Water', 'I want water'],
+
+        ['❤️', 'I love you', 'I love you']
+
+      ]
+
+    };
+
+    function speak(message) {
+
+      if (!('speechSynthesis' in window)) return;
+
+      speechSynthesis.cancel();
+
+      const voice = new SpeechSynthesisUtterance(message);
+
+      voice.lang = language === 'es' ? 'es-ES' : 'en-US';
+
+      speechSynthesis.speak(voice);
+
+    }
+
+    function changeLanguage(lang) {
+
+      language = lang;
+
+      document.getElementById('welcome').textContent =
+
+        lang === 'es' ? '¿Qué quieres decir?' : 'What do you want to say?';
+
+      render();
+
+    }
+
+    function render() {
+
+      const area = document.getElementById('choices');
+
+      area.innerHTML = '';
+
+      words[language].forEach(item => {
+
+        const button = document.createElement('button');
+
+        button.innerHTML = `<span class="picture">${item[0]}</span>${item[1]}`;
+
+        button.onclick = () => speak(item[2]);
+
+        area.appendChild(button);
+
+      });
+
+    }
+
+    render();
+
+  </script>
+
+</body>
+
+</html>
