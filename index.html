@@ -1,215 +1,121 @@
 <!DOCTYPE html>
-
 <html lang="es">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>JERASI</title>
-
-  <style>
-
-    body {
-
-      font-family: Arial, sans-serif;
-
-      background: #fff8f2;
-
-      color: #493c50;
-
-      text-align: center;
-
-      margin: 0;
-
-      padding: 20px;
-
-    }
-
-    h1 { color: #9b6ab0; font-size: 34px; }
-
-    p { font-size: 18px; }
-
-    .card {
-
-      background: white;
-
-      border-radius: 20px;
-
-      padding: 18px;
-
-      margin: 12px auto;
-
-      max-width: 500px;
-
-      box-shadow: 0 3px 12px #ddd;
-
-    }
-
-    .buttons {
-
-      display: grid;
-
-      grid-template-columns: repeat(2, 1fr);
-
-      gap: 12px;
-
-    }
-
-    button {
-
-      background: #f1e4fa;
-
-      border: 2px solid #e0c8ef;
-
-      border-radius: 18px;
-
-      padding: 20px 8px;
-
-      font-size: 19px;
-
-      cursor: pointer;
-
-      color: #493c50;
-
-    }
-
-    button:active { background: #d9c0ed; }
-
-    .picture { display: block; font-size: 48px; }
-
-    .language { margin: 12px; }
-
-  </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7fc">
+<meta name="description" content="JERASI, comunicación y aprendizaje bilingüe a tu manera.">
+<title>JERASI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--ink:#29263e;--muted:#716d83;--purple:#674d9f;--paper:#f8f7fc;--white:#fff;--border:#e8e4f0;--green:#d6efdf;--shadow:0 3px 14px #33264b0a;--tile-font:1rem;--tile-icon:2.6rem;font-family:ui-rounded,"Arial Rounded MT Bold",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit;font-weight:650;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #7956bb;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}button:active:not(:disabled){transform:scale(.98)}a{color:var(--purple)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.55rem,3vw,2.3rem);letter-spacing:-.045em}h2{font-size:1.18rem;letter-spacing:-.018em}p{line-height:1.5}.muted{color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:450}.app{max-width:1500px;margin:auto;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100dvh}.sidebar{position:sticky;top:0;height:100dvh;background:#fff;border-right:1px solid var(--border);padding:29px 20px;display:flex;flex-direction:column;gap:35px}.brand{display:flex;align-items:center;gap:9px;text-align:left;background:none;padding:0}.infinity{font-family:Arial,sans-serif;font-weight:900;font-size:3.6rem;line-height:.7;background:linear-gradient(105deg,#de777f 5%,#eeae46 27%,#69b98d 48%,#65a7d8 70%,#9c78c8 94%);background-clip:text;-webkit-background-clip:text;color:transparent;letter-spacing:-.08em;display:inline-block}.brand strong{letter-spacing:.14em;font-size:1.3rem;color:#483664}.brand small{display:block;font-size:.7rem;color:var(--muted);letter-spacing:.015em;font-weight:550;margin-top:4px}.nav{display:grid;gap:8px}.nav button{display:flex;align-items:center;gap:13px;text-align:left;padding:14px 13px;border-radius:13px;background:transparent;color:#625e74;min-height:52px;font-size:.96rem}.nav button.active{background:#eee7fa;color:#573c8a}.nav .ni{font-size:1.3rem;min-width:26px;text-align:center}.sidebar-foot{margin-top:auto;display:grid;gap:13px;padding:12px 2px}.sidebar-foot p{font-size:.82rem}.main{min-width:0;padding:27px 36px 200px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.mobile-brand{display:none}.lang-switch{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:100px;background:white}.lang-switch button{background:none;padding:9px 13px;border-radius:100px;color:var(--muted);min-height:40px;font-size:.85rem}.lang-switch button.active{background:#eee7fa;color:#573c8a}.top-tools{display:flex;align-items:center;gap:10px}.plain,.outline,.primary,.soft{border-radius:12px;min-height:46px;padding:11px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px}.outline{background:white;border:1px solid var(--border)}.plain{background:transparent;color:var(--purple)}.primary{background:#634795;color:white}.soft{background:#ece6f8;color:#573c8a}.mini{padding:8px 11px;min-height:40px;font-size:.88rem}.hero{background:#ede7f8;border-radius:24px;padding:24px 27px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;position:relative;overflow:hidden}.hero p{margin-top:7px;color:#665b81}.hero-art{display:flex;flex-shrink:0;width:150px;height:106px;align-items:center;justify-content:center;position:relative}.hero-art .infinity{font-size:8rem;z-index:1}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;width:74px;height:74px;background:#f6d3d7;right:3px;top:0}.hero-art:after{width:66px;height:66px;background:#d4eddf;left:0;top:auto;bottom:0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.section-head h2{font-size:1.2rem}.section-head .muted{font-size:.86rem}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{min-width:0;position:relative;border-radius:18px;background:var(--tile,#eae3f5);min-height:142px;padding:12px 9px 11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid transparent;box-shadow:0 2px 0 #33264b07;line-height:1.25}.tile:hover{border-color:#6d5b9f56}.tile .symbol{display:flex;align-items:center;justify-content:center;min-height:52px;font-size:var(--tile-icon);line-height:1.05;max-width:100%;overflow-wrap:anywhere}.tile .letter{font-size:2.6rem;font-weight:850;letter-spacing:-.04em;color:#4f3a76}.tile .tile-label{font-size:var(--tile-font);font-weight:750;text-align:center;overflow-wrap:anywhere}.tile .tile-note{font-size:.78rem;font-weight:500;text-align:center;color:#5c566c}.tile .speaker{font-size:1rem;color:#655384;font-weight:400;opacity:.85}.tile img{width:84px;height:76px;object-fit:cover;border-radius:12px}.tile-wrap{position:relative;min-width:0}.tile-wrap .tile{width:100%;height:100%;padding-top:27px}.star{position:absolute;background:#fffc;color:#62526c;width:35px;height:35px;border-radius:50%;top:6px;right:6px;font-size:1.23rem;display:grid;place-items:center;z-index:1}.star.on{color:#a16b12;background:#fff8df}.quick .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.quick .tile{min-height:112px;border:1px solid #ffffff70}.quick .symbol{font-size:2rem;min-height:36px}.palette-0{--tile:#f9dedb}.palette-1{--tile:#dceafd}.palette-2{--tile:#e7defa}.palette-3{--tile:#d9f0df}.palette-4{--tile:#fff0c6}.palette-5{--tile:#fde3ce}.palette-6{--tile:#f6dfea}.palette-7{--tile:#d8f0ee}.page-heading{display:flex;align-items:center;gap:12px;margin:4px 0 19px}.page-heading .back{flex-shrink:0;background:white;border:1px solid var(--border);font-size:1.3rem;min-width:46px;height:46px;border-radius:13px}.page-heading p{margin-top:4px}.panel{background:white;border:1px solid var(--border);border-radius:20px;padding:20px;display:grid;gap:14px;margin-bottom:15px}.panel h2{color:#4e3a75}.phrase{position:fixed;left:calc(max(0px,(100vw - 1500px)/2) + 276px);right:calc(max(0px,(100vw - 1500px)/2) + 36px);bottom:12px;z-index:3;display:grid;gap:10px;background:#fff;border:1px solid #ddd5ee;box-shadow:0 8px 27px #35244d19;border-radius:18px;padding:14px;margin-top:22px}.phrase-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.phrase-slots{display:flex;gap:7px;flex-wrap:wrap;flex:1;min-height:45px;max-height:105px;overflow:auto;align-items:center}.chip{display:flex;align-items:center;gap:5px;border-radius:9px;background:#efe9fa;padding:8px 10px;color:#49356f;min-height:38px}.phrase-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.phrase-tools button{min-height:42px}.phrase-mode{display:flex;justify-content:space-between;gap:10px;align-items:center}.switch{height:29px;width:50px;border-radius:30px;padding:3px;background:#c9c4d0;display:flex;align-items:center}.switch.on{background:#6f58ac;justify-content:flex-end}.switch span{width:23px;height:23px;border-radius:50%;background:#fff}.empty{padding:30px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #dcd4eb;border-radius:18px}.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.field{display:grid;gap:7px;min-width:0}.field label{font-weight:650}.field input,.field select{min-height:46px;min-width:0;width:100%;border:1px solid #d9d3e4;border-radius:11px;padding:10px;background:white;color:var(--ink)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}.settings-row:last-child{border-bottom:0}.settings-row .muted{font-size:.84rem;margin-top:4px}.status{font-size:.88rem;color:#4c3878;min-height:20px}.practice{background:#fff;border-radius:22px;border:1px solid var(--border);padding:22px;display:grid;gap:18px}.practice h2{text-align:center;font-size:1.4rem}.quiz-target{text-align:center;font-size:2.6rem;font-weight:800;color:#573d84}.quiz-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quiz-choice{min-height:104px;padding:12px;border-radius:16px;background:#ede7fa;font-size:1.12rem;display:grid;justify-items:center;align-content:center;gap:7px}.quiz-choice .qicon{font-size:2.4rem}.quiz-choice.correct{background:#d5efde;box-shadow:inset 0 0 0 2px #5ba671}.quiz-choice.incorrect{background:#ffe5df;box-shadow:inset 0 0 0 2px #d78d82}.checklist{display:grid;gap:9px}.routine-step{display:flex;align-items:center;gap:12px;padding:14px;border-radius:13px;background:#f4f1fa;text-align:left;min-height:58px}.routine-step .check{border:2px solid #bbacd6;background:white;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;margin-left:auto;flex-shrink:0}.routine-step.done .check{background:#6a509d;color:white;border-color:#6a509d}.calm-circle{width:110px;height:110px;border-radius:50%;background:#d7eee0;border:10px solid #e8f5ed;margin:15px auto;display:grid;place-items:center;color:#3f7054;font-weight:750}.calm-content{text-align:center;display:grid;gap:14px}.media-card{display:grid;gap:9px;padding:12px;background:#f5f2fa;border-radius:14px}.media-card video,.media-card img{width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:white}.media-card audio{width:100%}.media-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subtle-danger{color:#9e4f4e;background:#f9e7e5}.mobile-nav{display:none}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9;background:#312642;color:white;border-radius:12px;max-width:90vw;padding:11px 17px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .15s}.toast.show{opacity:1}.calm .tile,.calm .hero,.calm .quiz-choice{background:#efedf2!important;box-shadow:none}.calm .hero-art{display:none}.calm .infinity{background:none;color:#837a92}.large{--tile-font:1.23rem;--tile-icon:3.4rem}.large .tile{min-height:166px}.large .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.hidden{display:none!important}
+@media(max-width:1050px){.app{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:25px 13px}.main{padding:21px 23px 200px}.phrase{left:213px;right:23px}.quick .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.app{display:block}.sidebar{display:none}.main{padding:16px 14px 245px}.mobile-brand{display:flex}.infinity{font-size:3rem}.brand strong{font-size:1.18rem}.brand small{display:none}.topbar{margin-bottom:18px;gap:8px}.top-tools{gap:5px}.top-tools .calm-top{display:none}.lang-switch button{padding:7px 10px;min-height:36px}.hero{padding:19px 17px;border-radius:19px;margin-bottom:18px}.hero-art{width:88px;height:80px}.hero-art .infinity{font-size:5.2rem}.hero-art:before,.hero-art:after{width:46px;height:46px}.hero p{font-size:.92rem}.tiles,.large .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:126px;border-radius:15px}.quick .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quick .tile{padding:10px 3px;min-height:90px;border-radius:12px}.quick .tile-label{font-size:.85rem}.quick .symbol{font-size:1.7rem}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);bottom:0;left:0;right:0;z-index:5;background:#fff;border-top:1px solid var(--border);padding:7px 9px max(7px,env(safe-area-inset-bottom));gap:3px}.mobile-nav button{min-width:0;background:none;color:#71697e;font-size:.73rem;padding:7px 2px;border-radius:11px;display:grid;justify-items:center;gap:4px}.mobile-nav button.active{background:#eee7fa;color:#563b87}.mobile-nav .ni{font-size:1.3rem}.phrase{left:12px;right:12px;bottom:75px;padding:10px}.toast{bottom:87px}.section-head{margin:20px 0 10px}.panel{padding:16px}.two,.media-list{grid-template-columns:1fr}.quiz-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quiz-choice{font-size:.92rem;padding:8px 5px}.page-heading{align-items:flex-start}.page-heading h1{font-size:1.55rem}.large .quick .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
-
 <body>
-
-  <h1>🌈 JERASI</h1>
-
-  <p>Mi voz, mis sentimientos, mi manera de comunicarme.</p>
-
-  <div class="language">
-
-    <button onclick="changeLanguage('es')">🇪🇸 Español</button>
-
-    <button onclick="changeLanguage('en')">🇺🇸 English</button>
-
-  </div>
-
-  <div class="card">
-
-    <h2 id="welcome">¿Qué quieres decir?</h2>
-
-    <div class="buttons" id="choices"></div>
-
-  </div>
-
-  <div class="card">
-
-    <h2>🤟 Lengua de señas / Sign Language</h2>
-
-    <p>Pronto tendremos nuestra colección de señas.</p>
-
-    <button onclick="speak('Te quiero')">❤️ Te quiero</button>
-
-    <button onclick="speak('Gracias')">🙏 Gracias</button>
-
-  </div>
-
-  <script>
-
-    let language = 'es';
-
-    const words = {
-
-      es: [
-
-        ['🥛', 'Tengo sed', 'Tengo sed'],
-
-        ['🍎', 'Tengo hambre', 'Tengo hambre'],
-
-        ['🚽', 'Ir al baño', 'Quiero ir al baño'],
-
-        ['😴', 'Quiero dormir', 'Quiero dormir'],
-
-        ['💧', 'Agua', 'Quiero agua'],
-
-        ['❤️', 'Te quiero', 'Te quiero']
-
-      ],
-
-      en: [
-
-        ['🥛', 'I am thirsty', 'I am thirsty'],
-
-        ['🍎', 'I am hungry', 'I am hungry'],
-
-        ['🚽', 'Bathroom', 'I need the bathroom'],
-
-        ['😴', 'I want to sleep', 'I want to sleep'],
-
-        ['💧', 'Water', 'I want water'],
-
-        ['❤️', 'I love you', 'I love you']
-
-      ]
-
-    };
-
-    function speak(message) {
-
-      if (!('speechSynthesis' in window)) return;
-
-      speechSynthesis.cancel();
-
-      const voice = new SpeechSynthesisUtterance(message);
-
-      voice.lang = language === 'es' ? 'es-ES' : 'en-US';
-
-      speechSynthesis.speak(voice);
-
-    }
-
-    function changeLanguage(lang) {
-
-      language = lang;
-
-      document.getElementById('welcome').textContent =
-
-        lang === 'es' ? '¿Qué quieres decir?' : 'What do you want to say?';
-
-      render();
-
-    }
-
-    function render() {
-
-      const area = document.getElementById('choices');
-
-      area.innerHTML = '';
-
-      words[language].forEach(item => {
-
-        const button = document.createElement('button');
-
-        button.innerHTML = `<span class="picture">${item[0]}</span>${item[1]}`;
-
-        button.onclick = () => speak(item[2]);
-
-        area.appendChild(button);
-
-      });
-
-    }
-
-    render();
-
-  </script>
-
+<div class="app">
+<aside class="sidebar"><button class="brand" data-go="home"><span class="infinity" aria-hidden="true">∞</span><span><strong>JERASI</strong><small id="brandtag"></small></span></button><nav class="nav" id="desktop-nav" aria-label="Navegación"></nav><div class="sidebar-foot"><button class="outline" id="side-calm"></button><p class="muted" id="footline"></p></div></aside>
+<main class="main" id="main"><header class="topbar"><button class="brand mobile-brand" data-go="home"><span class="infinity" aria-hidden="true">∞</span><strong>JERASI</strong></button><span class="muted" id="desktop-label"></span><div class="top-tools"><button class="outline mini calm-top" id="top-calm"></button><div class="lang-switch" aria-label="Idioma / Language"><button id="es" lang="es">Español</button><button id="en" lang="en">English</button></div></div></header><div id="view"></div><div id="phrase"></div></main>
+</div>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Navegación"></nav><div class="toast" role="status" aria-live="polite" id="toast"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), tr=(es,en)=>lang==='es'?es:en, esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(key,def)=>{try{return JSON.parse(localStorage.getItem('jerasi2-'+key))??def}catch{return def}}, set=(key,value)=>{try{localStorage.setItem('jerasi2-'+key,JSON.stringify(value))}catch{}};
+let lang=get('lang','es')==='en'?'en':'es', page='home', selected=null, mode=get('mode',false), calm=get('calm',false), large=get('large',false), rate=get('rate',.9), favs=new Set(get('favs',[])), phrase=[], media=[], mediaURLs=[], quiz=null, routineDone=get('routine',{}), activeRecorder=null, audioChunks=[], recordingBlob=null, recordStream=null, activeAudio=null, toastTimer;
+const comm={
+needs:{i:'🍎',es:'Necesidades',en:'Needs',sub:['Lo que necesito','What I need'],p:0,items:[['🍎','Tengo hambre',"I’m hungry"],['💧','Tengo sed',"I’m thirsty"],['🚽','Quiero ir al baño','I need the bathroom'],['😴','Quiero dormir','I want to sleep'],['🥛','Quiero leche','I want milk'],['🍽️','Quiero comer','I want to eat'],['🤕','Me duele','I am in pain'],['🧥','Tengo frío','I am cold'],['☀️','Tengo calor','I am hot'],['🧼','Quiero lavarme','I want to wash up'],['🤗','Quiero un abrazo','I want a hug'],['👂','Necesito silencio','I need quiet']]},
+feelings:{i:'😊',es:'Emociones',en:'Feelings',sub:['Cómo me siento','How I feel'],p:4,items:[['😊','Estoy feliz','I am happy'],['😢','Estoy triste','I am sad'],['😠','Estoy enojado/a','I am angry'],['😨','Tengo miedo','I am scared'],['😴','Estoy cansado/a','I am tired'],['😌','Estoy tranquilo/a','I am calm'],['😕','Estoy confundido/a','I am confused'],['🥳','Estoy emocionado/a','I am excited'],['😣','Estoy incómodo/a','I am uncomfortable'],['😖','Estoy abrumado/a','I feel overwhelmed']]},
+play:{i:'🧸',es:'Juego y actividades',en:'Play & activities',sub:['Lo que quiero hacer','What I want to do'],p:3,items:[['🧸','Quiero jugar','I want to play'],['📚','Quiero leer','I want to read'],['🎨','Quiero pintar','I want to draw'],['🎵','Quiero música','I want music'],['🛝','Quiero ir al parque','I want to go to the park'],['🫧','Quiero burbujas','I want bubbles'],['📺','Quiero ver televisión','I want to watch TV'],['🧩','Quiero mi rompecabezas','I want my puzzle'],['🚶','Quiero caminar','I want to walk']]},
+family:{i:'👨‍👩‍👧',es:'Mi familia',en:'My family',sub:['Personas importantes','Important people'],p:6,items:[['👩','Mamá','Mom'],['👨','Papá','Dad'],['👧','Hermana','Sister'],['👦','Hermano','Brother'],['👵','Abuela','Grandma'],['👴','Abuelo','Grandpa'],['🧑‍🏫','Maestro/a','Teacher'],['🧑‍🤝‍🧑','Amigo/a','Friend'],['❤️','Te quiero','I love you']]},
+help:{i:'🆘',es:'Ayuda',en:'Help',sub:['Puedo pedir ayuda','I can ask for help'],p:0,items:[['🆘','Necesito ayuda','I need help'],['✋','Para, por favor','Stop, please'],['🙅','No quiero','I do not want to'],['✅','Sí','Yes'],['❌','No','No'],['🔁','Otra vez','Again'],['➕','Más','More'],['⏸️','Quiero un descanso','I need a break'],['👈','Quiero irme','I want to leave'],['🤲','Por favor','Please'],['💛','Gracias','Thank you'],['💬','Lo siento','I am sorry']]},
+food:{i:'🍓',es:'Comidas y bebidas',en:'Food & drinks',sub:['Elijo lo que quiero','I choose what I want'],p:5,items:[['💧','Agua','Water'],['🥛','Leche','Milk'],['🧃','Jugo','Juice'],['🍎','Manzana','Apple'],['🍌','Banana','Banana'],['🍓','Fresa','Strawberry'],['🍞','Pan','Bread'],['🍚','Arroz','Rice'],['🍗','Pollo','Chicken'],['🍕','Pizza','Pizza'],['🍦','Helado','Ice cream'],['🥚','Huevo','Egg']]},
+words:{i:'💬',es:'Mis palabras',en:'My words',sub:['Construyo frases','I build sentences'],p:2,items:[['🙋','Yo','I'],['👉','Quiero','Want'],['🤲','Necesito','Need'],['💗','Me gusta','I like'],['🙅','No me gusta','I don’t like'],['👀','Veo','I see'],['➕','Más','More'],['🛑','Terminé','Finished'],['🏠','Casa','Home'],['🏫','Escuela','School'],['👋','Hola','Hello'],['👋','Adiós','Goodbye']]}
+};
+const signs=[['🤟','Por favor','Please'],['🤟','Gracias','Thank you'],['🤟','Lo siento','I am sorry'],['🤟','Leche','Milk'],['🤟','Agua','Water'],['🤟','Te quiero','I love you'],['🤟','Más','More'],['🤟','Terminé','Finished']];
+const alphabetES=[['A','✈️','Avión'],['B','🐋','Ballena'],['C','🏠','Casa'],['D','🎲','Dado'],['E','🐘','Elefante'],['F','🌸','Flor'],['G','🐱','Gato'],['H','🍦','Helado'],['I','🏝️','Isla'],['J','🦒','Jirafa'],['K','🥝','Kiwi'],['L','🌙','Luna'],['M','🍎','Manzana'],['N','☁️','Nube'],['Ñ','🦤','Ñandú'],['O','🐻','Oso'],['P','🐶','Perro'],['Q','🧀','Queso'],['R','🐸','Rana'],['S','☀️','Sol'],['T','🐢','Tortuga'],['U','🍇','Uvas'],['V','🐄','Vaca'],['W','🧇','Wafle'],['X','🎵','Xilófono'],['Y','🪀','Yoyó'],['Z','🦊','Zorro']];
+const alphabetEN=[['A','🍎','Apple'],['B','⚽','Ball'],['C','🐱','Cat'],['D','🐶','Dog'],['E','🐘','Elephant'],['F','🐟','Fish'],['G','🍇','Grapes'],['H','🎩','Hat'],['I','🍦','Ice cream'],['J','🧃','Juice'],['K','🪁','Kite'],['L','🦁','Lion'],['M','🌙','Moon'],['N','🪺','Nest'],['O','🍊','Orange'],['P','🐧','Penguin'],['Q','👑','Queen'],['R','🌈','Rainbow'],['S','☀️','Sun'],['T','🐢','Turtle'],['U','☂️','Umbrella'],['V','🎻','Violin'],['W','🐋','Whale'],['X','🎵','Xylophone'],['Y','🪀','Yo-yo'],['Z','🦓','Zebra']];
+const learnDefs={
+abc:['🔤','Abecedario','Alphabet','A–Z y Ñ','A–Z',2],
+vowels:['🅰️','Vocales','Vowels','A, E, I, O, U','A, E, I, O, U',0],
+numbers:['🔢','Números','Numbers','Del 0 al 20','From 0 to 20',1],
+months:['📅','Meses del año','Months of the year','Enero a diciembre','January to December',4],
+days:['🗓️','Días de la semana','Days of the week','Lunes a domingo','Monday to Sunday',6],
+seasons:['🍂','Estaciones del año','Seasons','Las cuatro estaciones','The four seasons',3],
+colors:['🎨','Colores','Colors','Reconozco colores','Explore colors',0],
+shapes:['🔺','Figuras','Shapes','Identifica las formas','Identify shapes',5],
+animals:['🐶','Animales','Animals','Conoce los animales','Meet the animals',7],
+fruit:['🍓','Frutas y alimentos','Fruits & foods','Mis primeros alimentos','My first foods',0],
+body:['👀','Partes del cuerpo','Body parts','Conozco mi cuerpo','Get to know my body',2]
+};
+const numberES='Cero Uno Dos Tres Cuatro Cinco Seis Siete Ocho Nueve Diez Once Doce Trece Catorce Quince Dieciséis Diecisiete Dieciocho Diecinueve Veinte'.split(' ');
+const numberEN='Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty'.split(' ');
+const monthsES='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' '), monthsEN='January February March April May June July August September October November December'.split(' ');
+const dayES='Lunes Martes Miércoles Jueves Viernes Sábado Domingo'.split(' '),dayEN='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ');
+const learnData={
+seasons:[['🌷','Primavera','Spring'],['☀️','Verano','Summer'],['🍂','Otoño','Autumn'],['❄️','Invierno','Winter']],
+colors:[['🔴','Rojo','Red'],['🟠','Naranja','Orange'],['🟡','Amarillo','Yellow'],['🟢','Verde','Green'],['🔵','Azul','Blue'],['🟣','Morado','Purple'],['🩷','Rosado','Pink'],['🟤','Marrón','Brown'],['⚫','Negro','Black'],['⚪','Blanco','White']],
+shapes:[['⚪','Círculo','Circle'],['◼️','Cuadrado','Square'],['🔺','Triángulo','Triangle'],['▬','Rectángulo','Rectangle'],['💎','Rombo','Diamond'],['⭐','Estrella','Star'],['❤️','Corazón','Heart'],['⬭','Óvalo','Oval']],
+animals:[['🐶','Perro','Dog'],['🐱','Gato','Cat'],['🐄','Vaca','Cow'],['🐴','Caballo','Horse'],['🐷','Cerdo','Pig'],['🐑','Oveja','Sheep'],['🦆','Pato','Duck'],['🐔','Gallina','Hen'],['🐘','Elefante','Elephant'],['🦁','León','Lion'],['🐒','Mono','Monkey'],['🐟','Pez','Fish'],['🦋','Mariposa','Butterfly'],['🐢','Tortuga','Turtle']],
+fruit:[['🍎','Manzana','Apple'],['🍌','Banana','Banana'],['🍊','Naranja','Orange'],['🍇','Uvas','Grapes'],['🍓','Fresa','Strawberry'],['🍍','Piña','Pineapple'],['🥭','Mango','Mango'],['🍉','Sandía','Watermelon'],['🥕','Zanahoria','Carrot'],['🍚','Arroz','Rice'],['🥚','Huevo','Egg'],['🥛','Leche','Milk']],
+body:[['👀','Ojos','Eyes'],['👂','Oreja','Ear'],['👃','Nariz','Nose'],['👄','Boca','Mouth'],['🦷','Diente','Tooth'],['👅','Lengua','Tongue'],['✋','Mano','Hand'],['💪','Brazo','Arm'],['🦵','Pierna','Leg'],['🦶','Pie','Foot'],['🧠','Cerebro','Brain'],['❤️','Corazón','Heart']]
+};
+const routines={morning:{i:'☀️',es:'Mi mañana',en:'My morning',steps:[['🛏️','Levantarme','Get up'],['🚽','Ir al baño','Use the bathroom'],['🪥','Cepillar mis dientes','Brush my teeth'],['👕','Vestirme','Get dressed'],['🥣','Desayunar','Eat breakfast'],['🎒','Preparar mi mochila','Pack my backpack']]},night:{i:'🌙',es:'Mi noche',en:'My evening',steps:[['🍽️','Cenar','Eat dinner'],['🛁','Bañarme','Take a bath'],['🪥','Cepillar mis dientes','Brush my teeth'],['🧸','Ponerme la pijama','Put on pajamas'],['📖','Leer un cuento','Read a story'],['🛏️','Ir a dormir','Go to bed']]},school:{i:'🏫',es:'Mi escuela',en:'My school',steps:[['🎒','Preparar mi mochila','Pack my backpack'],['👋','Saludar','Say hello'],['📚','Aprender','Learn'],['🍎','Merienda','Have a snack'],['🛝','Jugar','Play'],['🏠','Volver a casa','Go home']]}};
+const navItems=[['home','⌂','Inicio','Home'],['learn','🔤','Aprender','Learn'],['favorites','♡','Favoritos','Favorites'],['settings','⚙','Ajustes','Settings']];
+const allComm=()=>Object.entries(comm).flatMap(([k,g])=>g.items.map((a,i)=>({id:k+'-'+i,i:a[0],es:a[1],en:a[2],p:g.p}))).concat(media.filter(m=>m.kind==='photo').map(m=>({id:m.id,i:'📷',es:m.es,en:m.en,p:1,media:m})));
+const byId=id=>allComm().find(x=>x.id===id);
+const label=x=>tr(x.es,x.en);
+const safeURL=b=>{if(!b)return '';const u=URL.createObjectURL(b);mediaURLs.push(u);return u};
+let dbPromise;
+function db(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('jerasi-personal-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('media',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});return dbPromise}
+async function getMedia(){try{const d=await db();media=await new Promise((res,rej)=>{const r=d.transaction('media').objectStore('media').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch{media=[]}render()}
+async function putMedia(m){const d=await db();await new Promise((res,rej)=>{const tx=d.transaction('media','readwrite');tx.objectStore('media').put(m);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)});media=media.filter(x=>x.id!==m.id).concat(m)}
+async function delMedia(id){const d=await db();await new Promise((res,rej)=>{const tx=d.transaction('media','readwrite');tx.objectStore('media').delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});media=media.filter(m=>m.id!==id);favs.delete(id);set('favs',[...favs]);render();toast(tr('Eliminado','Deleted'))}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
+function stopSound(){if(activeAudio){activeAudio.pause();activeAudio=null}if('speechSynthesis'in window)speechSynthesis.cancel()}
+function say(text, itemId){if(!text)return;stopSound();const rec=media.find(m=>m.kind==='audio'&&m.target===itemId&&m.lang===lang);if(rec){const a=new Audio(URL.createObjectURL(rec.blob));activeAudio=a;const clean=()=>URL.revokeObjectURL(a.src);a.onended=clean;a.onerror=()=>{clean();toast(tr('No se pudo reproducir la grabación','Recording could not be played'))};a.play().catch(()=>{clean();speak(text)});return}speak(text)}
+function speak(text){if(!('speechSynthesis'in window)){toast(tr('Este navegador no tiene voz disponible','Speech is not available in this browser'));return}const u=new SpeechSynthesisUtterance(text);u.lang=lang==='es'?'es-US':'en-US';u.rate=Number(rate)||.9;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang===u.lang)||voices.find(v=>v.lang.toLowerCase().startsWith(lang));if(voice)u.voice=voice;u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))toast(tr('No se pudo reproducir la voz. Revisa el volumen y las voces del dispositivo.','Could not play speech. Check volume and device voices.'))};speechSynthesis.speak(u)}
+function navTo(p,k=null){if(activeRecorder){toast(tr('Termina la grabación antes de salir','Finish recording before leaving'));return}page=p;selected=k;quiz=null;render();window.scrollTo({top:0,behavior:'auto'})}
+function navActive(p){if(p==='home')return ['home','category','routine','routine-detail','photos','signs','calm'].includes(page);if(p==='learn')return ['learn','learn-detail','quiz'].includes(page);return page===p}
+function renderNav(){const html=navItems.map(([p,i,es,en])=>'<button data-go="'+p+'" class="'+(navActive(p)?'active':'')+'" '+(navActive(p)?'aria-current="page"':'')+'><span class="ni" aria-hidden="true">'+i+'</span><span>'+tr(es,en)+'</span></button>').join('');$('desktop-nav').innerHTML=html;$('mobile-nav').innerHTML=html;$('brandtag').textContent=tr('Cada voz importa','Every voice matters');$('footline').textContent=tr('Comunica, aprende y crece a tu manera.','Communicate, learn and grow your way.');$('side-calm').innerHTML='🌿 '+tr('Espacio de calma','Calm space');$('top-calm').innerHTML='🌿 '+tr('Calma','Calm');$('desktop-label').textContent=tr('Tu espacio para comunicar','Your space to communicate');for(const l of ['es','en']){$(l).classList.toggle('active',lang===l);$(l).setAttribute('aria-pressed',String(lang===l))}document.documentElement.lang=lang;document.body.classList.toggle('calm',calm);document.body.classList.toggle('large',large)}
+const tile=(i,t,p,attrs='',note='',speaker=false,extra='')=>'<button class="tile palette-'+p+'" '+attrs+'><span class="symbol '+(extra==='letter'?'letter':'')+'" aria-hidden="true">'+i+'</span><span class="tile-label">'+esc(t)+'</span>'+(note?'<span class="tile-note">'+esc(note)+'</span>':'')+(speaker?'<span class="speaker" aria-hidden="true">◖))</span>':'')+'</button>';
+const commTile=x=>'<div class="tile-wrap">'+tile(x.media?'<img alt="" src="'+safeURL(x.media.blob)+'">':x.i,label(x),x.p,'data-item="'+esc(x.id)+'"','','true')+'<button class="star '+(favs.has(x.id)?'on':'')+'" data-fav="'+esc(x.id)+'" aria-pressed="'+favs.has(x.id)+'" aria-label="'+esc(tr(favs.has(x.id)?'Quitar de favoritos':'Agregar a favoritos',favs.has(x.id)?'Remove from favorites':'Add to favorites')+': '+label(x))+'">'+(favs.has(x.id)?'★':'☆')+'</button></div>';
+const heading=(title,sub='',back='home')=>'<div class="page-heading"><button class="back" data-go="'+back+'" aria-label="'+tr('Volver','Back')+'">‹</button><div><h1>'+esc(title)+'</h1>'+(sub?'<p class="muted">'+esc(sub)+'</p>':'')+'</div></div>';
+const grid=html=>'<div class="tiles">'+html+'</div>';
+const section=t=>'<div class="section-head"><h2>'+esc(t)+'</h2></div>';
+function renderHome(){const quick=['needs-0','needs-1','needs-2','help-0','help-3','help-4'].map((id,i)=>{const x=byId(id);return tile(x.i,label(x),[0,1,2,5,3,6][i],'data-item="'+id+'"')}).join('');const categories=['needs','feelings','words','help','food','play','family'].map(k=>{const g=comm[k];return tile(g.i,label(g),g.p,'data-category="'+k+'"',tr(...g.sub))}).join('');return '<div class="hero"><div><h1>'+tr('¡Hola! ¿Qué quieres comunicar?','Hello! What would you like to say?')+'</h1><p>'+tr('Cada voz importa, cada manera de comunicar también.','Every voice matters, every way of communicating counts.')+'</p></div><div class="hero-art" aria-hidden="true"><span class="infinity">∞</span></div></div><div class="quick">'+section(tr('Acceso rápido','Quick access'))+grid(quick)+'</div>'+section(tr('Me comunico a mi manera','I communicate my way'))+grid(categories+tile('📷',tr('Mis fotografías','My photos'),1,'data-go="photos"',tr('Mis propias imágenes','My own images'))+tile('🤟',tr('Lenguaje de señas','Sign language'),2,'data-go="signs"',tr('Señas y videos','Signs and videos'))+tile('🗓️',tr('Mis rutinas','My routines'),5,'data-go="routine"',tr('Paso a paso','Step by step'))+tile('🌿',tr('Espacio de calma','Calm space'),7,'data-go="calm"',tr('Puedo descansar','I can take a break'))+tile('📚',tr('Aprendo a mi manera','Learn my way'),4,'data-go="learn"',tr('Letras, números y más','Letters, numbers and more')))}
+function renderCategory(){const g=comm[selected];if(!g)return renderHome();return heading(label(g),tr(...g.sub))+grid(allComm().filter(x=>x.id.startsWith(selected+'-')).map(commTile).join(''))}
+function renderLearn(){return '<div class="hero"><div><h1>'+tr('Aprendo a mi manera','I learn my way')+'</h1><p>'+tr('Toca, escucha y explora a tu propio ritmo.','Tap, listen and explore at your own pace.')+'</p></div><div class="hero-art" aria-hidden="true"><span style="font-size:4rem;z-index:1">📚</span></div></div>'+grid(Object.entries(learnDefs).map(([k,d])=>tile(d[0],tr(d[1],d[2]),d[5],'data-learn="'+k+'"',tr(d[3],d[4]))).join(''))}
+function lessonItems(k){if(k==='abc'||k==='vowels'){return (lang==='es'?alphabetES:alphabetEN).filter(a=>k==='abc'||'AEIOU'.includes(a[0])).map(([letter,i,word])=>({i,display:letter+' '+letter.toLowerCase(),label:word,say:letter+'. '+word,q:letter}))}if(k==='numbers')return (lang==='es'?numberES:numberEN).map((n,i)=>({i:String(i),display:String(i),label:n,say:n,q:String(i)}));if(k==='months'||k==='days'){let names=k==='months'?(lang==='es'?monthsES:monthsEN):(lang==='es'?dayES:dayEN);return names.map((n,i)=>({i:'📅',display:String(i+1),label:n,say:n,q:String(i+1)}))}return (learnData[k]||[]).map(a=>({i:a[0],label:tr(a[1],a[2]),say:tr(a[1],a[2]),q:tr(a[1],a[2])}))}
+function renderLesson(){const d=learnDefs[selected],items=lessonItems(selected);return heading(tr(d[1],d[2]),tr('Toca cada tarjeta para escuchar.','Tap each card to listen.'),'learn')+'<div class="controls"><button class="primary" data-practice="'+selected+'">🎯 '+tr('Practicar','Practice')+'</button><button class="outline" data-action="read-all">◖)) '+tr('Escuchar todo','Listen to all')+'</button></div>'+section(tr('Explora','Explore'))+grid(items.map((x,i)=>{const symbol=x.display?'<span class="letter">'+esc(x.display)+'</span>'+(selected==='abc'||selected==='vowels'?' <span style="font-size:1.6rem">'+x.i+'</span>':''):x.i;return tile(symbol,x.label,i%8,'data-lesson-item="'+i+'"',selected==='numbers'&&i<=10?(i===0?'': '●'.repeat(i)):'',true)}).join(''))}
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function nextQuestion(){const a=lessonItems(selected);let target=Math.floor(Math.random()*a.length);if(quiz&&quiz.target===target)target=(target+1)%a.length;quiz={target,options:shuffle([target,...shuffle(a.map((_,i)=>i).filter(i=>i!==target)).slice(0,2)]),answer:null};render()}
+function renderQuiz(){const d=learnDefs[selected],a=lessonItems(selected);if(!quiz)return '';const target=a[quiz.target];return heading(tr(d[1],d[2]),tr('Practica a tu ritmo.','Practice at your own pace.'),'learn')+'<div class="practice"><h2>'+tr('Escucha y elige la tarjeta correcta','Listen and choose the matching card')+'</h2><div class="quiz-target">'+esc(target.label)+'</div><div class="controls" style="justify-content:center"><button class="primary" data-action="quiz-speak">◖)) '+tr('Escuchar','Listen')+'</button></div><div class="quiz-options">'+quiz.options.map(i=>'<button class="quiz-choice '+(quiz.answer===i?(i===quiz.target?'correct':'incorrect'):'')+'" data-answer="'+i+'" aria-label="'+esc(a[i].display||a[i].label)+'"><span class="qicon">'+esc(a[i].display||a[i].i)+'</span><span>'+esc((selected==='months'||selected==='days')?a[i].label:'')+'</span></button>').join('')+'</div><p role="status" style="text-align:center;font-weight:650">'+(quiz.answer===null?'&nbsp;':quiz.answer===quiz.target?tr('¡Muy bien! Lo lograste.','Great job! You did it.'):tr('Puedes intentarlo otra vez.','You can try again.'))+'</p><button class="outline" data-action="next-question">'+tr('Siguiente pregunta','Next question')+'</button><button class="plain" data-lesson-back>'+tr('Volver a las tarjetas','Back to cards')+'</button></div>'}
+function renderFavorites(){const items=allComm().filter(x=>favs.has(x.id));return heading(tr('Mis favoritos','My favorites'),tr('Tus tarjetas preferidas, siempre a mano.','Your favorite cards, ready to use.'))+(items.length?grid(items.map(commTile).join('')):'<div class="empty">♡<br>'+tr('Toca la estrella en una tarjeta para guardarla aquí.','Tap the star on a card to save it here.')+'</div>')}
+function renderPhotos(){const items=allComm().filter(x=>x.media);return heading(tr('Mis fotografías','My photos'),tr('Imágenes personales que puedes tocar para comunicar.','Personal images you can tap to communicate.'))+'<button class="primary" data-go="settings">＋ '+tr('Agregar una fotografía','Add a photo')+'</button>'+section(tr('Mis imágenes','My images'))+(items.length?grid(items.map(commTile).join('')):'<div class="empty">📷<br>'+tr('Agrega fotos de objetos, personas o lugares importantes.','Add photos of important objects, people or places.')+'</div>')}
+function renderSigns(){return heading(tr('Lenguaje de señas','Sign language'),tr('Mis palabras y videos de señas.','My sign words and videos.'))+'<div class="panel"><p class="muted">'+tr('Estas tarjetas nombran las señas; no muestran cómo realizarlas. Agrega videos de un modelo de señas que conozca tu familia.','These cards name the signs; they do not demonstrate how to perform them. Add videos from a sign model known to your family.')+'</p><button class="outline" data-go="settings">'+tr('Agregar un video de señas','Add a sign video')+'</button></div><div class="media-list">'+signs.map((a,i)=>{const m=media.find(x=>x.kind==='sign'&&x.target===String(i));return '<div class="media-card"><h3>'+esc(tr(a[1],a[2]))+'</h3>'+(m?'<video controls playsinline preload="metadata" src="'+safeURL(m.blob)+'"></video>':'<div class="empty">🤟<br>'+tr('Sin video todavía','No video yet')+'</div>')+'<button class="soft" data-sign="'+i+'">◖)) '+tr('Escuchar la palabra','Listen to word')+'</button></div>'}).join('')+'</div>'}
+function renderRoutine(){return heading(tr('Mis rutinas','My routines'),tr('Un paso a la vez.','One step at a time.'))+grid(Object.entries(routines).map(([k,v],i)=>tile(v.i,label(v),i+3,'data-routine="'+k+'"')).join(''))}
+function renderRoutineDetail(){const r=routines[selected],done=routineDone[selected]||[];return heading(label(r),tr('Toca los pasos para marcarlos como completados.','Tap each step when finished.'),'routine')+'<div class="panel"><div class="controls" style="justify-content:space-between"><strong>'+done.length+' / '+r.steps.length+'</strong><button class="outline mini" data-action="reset-routine">'+tr('Reiniciar','Reset')+'</button></div><div class="checklist">'+r.steps.map((s,i)=>'<button class="routine-step '+(done.includes(i)?'done':'')+'" data-step="'+i+'" aria-pressed="'+done.includes(i)+'"><span style="font-size:1.8rem">'+s[0]+'</span><span>'+esc(tr(s[1],s[2]))+'</span><span class="check">'+(done.includes(i)?'✓':'')+'</span></button>').join('')+'</div></div>'}
+function renderCalm(){return heading(tr('Mi espacio de calma','My calm space'),tr('Aquí puedes tomarte tu tiempo.','Take all the time you need.'))+'<div class="panel calm-content"><div class="calm-circle">🌿</div><h2>'+tr('Está bien tomar un descanso.','It is okay to take a break.')+'</h2><p class="muted">'+tr('Si quieres, respira suavemente y vuelve cuando estés listo/a.','If you want, breathe gently and come back when you are ready.')+'</p><button class="soft" data-action="toggle-calm" aria-pressed="'+calm+'">'+(calm?'✓ ':'')+tr('Reducir colores de la aplicación','Reduce app colors')+'</button><button class="outline" data-action="stop">'+tr('Detener sonidos','Stop sounds')+'</button><button class="primary" data-item="help-7">⏸️ '+tr('Quiero un descanso','I need a break')+'</button></div>'}
+function renderSettings(){const opts=allComm().map(x=>'<option value="'+esc(x.id)+'">'+esc(label(x))+'</option>').join('');const items=media.map(m=>'<div class="media-card"><strong>'+esc(m.kind==='audio'?tr('Grabación','Recording')+': '+(byId(m.target)?label(byId(m.target)):m.target):m.kind==='sign'?tr('Video de señas','Sign video')+': '+tr(signs[Number(m.target)]?.[1]||'',signs[Number(m.target)]?.[2]||''):tr(m.es,m.en))+'</strong>'+(m.kind==='photo'?'<img src="'+safeURL(m.blob)+'" alt="">':m.kind==='audio'?'<audio controls src="'+safeURL(m.blob)+'"></audio>':'<video controls playsinline preload="metadata" src="'+safeURL(m.blob)+'"></video>')+'<button class="outline subtle-danger" data-delete="'+esc(m.id)+'">'+tr('Eliminar','Delete')+'</button></div>').join('');
+return heading(tr('Ajustes para familias','Family settings'),tr('Personaliza JERASI según tus necesidades.','Personalize JERASI to fit your needs.'))+'<div class="panel"><h2>'+tr('Accesibilidad y voz','Accessibility & voice')+'</h2><div class="settings-row"><div><strong>'+tr('Botones grandes','Large buttons')+'</strong><p class="muted">'+tr('Aumenta el tamaño de las tarjetas.','Make cards easier to tap.')+'</p></div><button class="switch '+(large?'on':'')+'" role="switch" aria-checked="'+large+'" aria-label="'+tr('Botones grandes','Large buttons')+'" data-action="toggle-large"><span></span></button></div><div class="settings-row"><div><strong>'+tr('Modo de calma visual','Low-stimulation mode')+'</strong><p class="muted">'+tr('Reduce los colores de las tarjetas.','Reduce card colors.')+'</p></div><button class="switch '+(calm?'on':'')+'" role="switch" aria-checked="'+calm+'" aria-label="'+tr('Modo de calma visual','Low-stimulation mode')+'" data-action="toggle-calm"><span></span></button></div><div class="field"><label for="rate">'+tr('Velocidad de la voz','Speech speed')+'</label><select id="rate"><option value=".7" '+(rate==.7?'selected':'')+'>'+tr('Lenta','Slow')+'</option><option value=".9" '+(rate==.9?'selected':'')+'>'+tr('Normal','Normal')+'</option><option value="1.1" '+(rate==1.1?'selected':'')+'>'+tr('Rápida','Fast')+'</option></select></div><button class="outline" data-action="test-voice">◖)) '+tr('Probar voz','Test voice')+'</button></div>'+
+'<form class="panel" id="photo-form"><h2>📷 '+tr('Agregar fotografía','Add a photo')+'</h2><div class="two"><div class="field"><label for="photo-es">Español</label><input id="photo-es" required maxlength="60" placeholder="Mi vaso"></div><div class="field"><label for="photo-en">English</label><input id="photo-en" required maxlength="60" placeholder="My cup"></div></div><div class="field"><label for="photo-file">'+tr('Selecciona una imagen','Choose an image')+'</label><input type="file" id="photo-file" accept="image/*" required></div><button type="submit" class="primary">'+tr('Guardar fotografía','Save photo')+'</button></form>'+
+'<div class="panel"><h2>🎙️ '+tr('Grabar mi voz','Record my voice')+'</h2><p class="muted">'+tr('Graba una frase familiar o elige un archivo de audio. Se usará para esa tarjeta y el idioma elegido.','Record a familiar phrase or choose an audio file. It will play for that card and the selected language.')+'</p><div class="two"><div class="field"><label for="audio-target">'+tr('Tarjeta','Card')+'</label><select id="audio-target">'+opts+'</select></div><div class="field"><label for="audio-lang">'+tr('Idioma de la grabación','Recording language')+'</label><select id="audio-lang"><option value="es">Español</option><option value="en" '+(lang==='en'?'selected':'')+'>English</option></select></div></div><div class="controls"><button class="primary" id="start-record" data-action="start-record">● '+tr('Grabar','Record')+'</button><button class="outline" id="stop-record" data-action="stop-record" disabled>■ '+tr('Detener','Stop')+'</button></div><p id="record-status" class="status" role="status"></p><audio id="record-preview" controls class="hidden"></audio><div class="field"><label for="audio-file">'+tr('O elegir archivo de audio','Or choose an audio file')+'</label><input type="file" id="audio-file" accept="audio/*"></div><button class="soft" data-action="save-audio">'+tr('Guardar audio para tarjeta','Save audio for card')+'</button></div>'+
+'<form class="panel" id="sign-form"><h2>🤟 '+tr('Agregar video de señas','Add a sign video')+'</h2><div class="field"><label for="sign-target">'+tr('Palabra','Word')+'</label><select id="sign-target">'+signs.map((s,i)=>'<option value="'+i+'">'+esc(tr(s[1],s[2]))+'</option>').join('')+'</select></div><div class="field"><label for="sign-file">'+tr('Video personal','Personal video')+'</label><input type="file" id="sign-file" accept="video/*" required></div><button class="primary" type="submit">'+tr('Guardar video','Save video')+'</button></form>'+
+'<div class="panel"><h2>'+tr('Archivos guardados en este dispositivo','Files saved on this device')+'</h2><p class="muted">'+tr('Las imágenes, grabaciones y videos se guardan localmente en este navegador, no se sincronizan entre dispositivos. Si borras los datos del navegador podrías perderlos.','Images, recordings and videos are stored locally in this browser, not synced across devices. Clearing browser data may remove them.')+'</p>'+(items?'<div class="media-list">'+items+'</div>':'<div class="empty">'+tr('Todavía no hay archivos personales.','No personal files yet.')+'</div>')+'</div>'}
+function renderPhrase(){if(!['home','category','favorites','photos','calm'].includes(page)){$('phrase').innerHTML='';return}$('phrase').innerHTML='<div class="phrase"><div class="phrase-mode"><strong>'+tr('Construir frases','Build sentences')+'</strong><button class="switch '+(mode?'on':'')+'" role="switch" aria-label="'+tr('Activar construcción de frases','Enable sentence building')+'" aria-checked="'+mode+'" data-action="toggle-mode"><span></span></button></div>'+(mode?'<div class="phrase-row"><div class="phrase-slots">'+(phrase.length?phrase.map((x,i)=>'<button class="chip" data-remove-phrase="'+i+'" aria-label="'+tr('Quitar','Remove')+' '+esc(x[lang])+'">'+esc(x.i)+' '+esc(x[lang])+' ×</button>').join(''):'<span class="muted">'+tr('Toca tarjetas para formar tu frase.','Tap cards to build your sentence.')+'</span>')+'</div><div class="phrase-tools"><button class="primary mini" data-action="speak-phrase" '+(!phrase.length?'disabled':'')+'>◖)) '+tr('Hablar','Speak')+'</button><button class="outline mini" data-action="clear-phrase" '+(!phrase.length?'disabled':'')+'>'+tr('Borrar','Clear')+'</button></div></div>':'<p class="muted" style="font-size:.82rem">'+tr('Toca una tarjeta para que hable. Activa el modo para unir palabras.','Tap a card to hear it. Enable this mode to join words.')+'</p>')+'</div>'}
+function render(){mediaURLs.forEach(u=>URL.revokeObjectURL(u));mediaURLs=[];renderNav();const functions={home:renderHome,category:renderCategory,learn:renderLearn,'learn-detail':renderLesson,quiz:renderQuiz,favorites:renderFavorites,photos:renderPhotos,signs:renderSigns,routine:renderRoutine,'routine-detail':renderRoutineDetail,calm:renderCalm,settings:renderSettings};$('view').innerHTML=(functions[page]||renderHome)();renderPhrase()}
+function chooseItem(id){const x=byId(id);if(!x)return;if(mode){phrase.push({i:x.media?'📷':x.i,es:x.es,en:x.en});renderPhrase();toast(tr('Añadido','Added'))}else say(label(x),x.id)}
+function changeLang(l){if(activeRecorder){toast(tr('Termina la grabación antes de cambiar de idioma','Finish recording before changing language'));return}stopSound();lang=l;set('lang',l);if(page==='quiz')nextQuestion();else render()}
+async function startRecording(){if(activeRecorder||$('start-record')?.disabled)return;$('start-record').disabled=true;try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('unsupported');recordStream=await navigator.mediaDevices.getUserMedia({audio:true});audioChunks=[];recordingBlob=null;activeRecorder=new MediaRecorder(recordStream);activeRecorder.ondataavailable=e=>{if(e.data.size)audioChunks.push(e.data)};activeRecorder.onstop=()=>{recordingBlob=new Blob(audioChunks,{type:activeRecorder.mimeType||audioChunks[0]?.type||'audio/webm'});recordStream.getTracks().forEach(t=>t.stop());activeRecorder=null;recordStream=null;const preview=$('record-preview');if(preview){preview.src=safeURL(recordingBlob);preview.classList.remove('hidden');$('record-status').textContent=tr('Grabación lista. Escucha y guarda.','Recording ready. Listen and save.');$('start-record').disabled=false;$('stop-record').disabled=true}};activeRecorder.start();$('record-status').textContent=tr('Grabando…','Recording…');$('start-record').disabled=true;$('stop-record').disabled=false}catch{if(recordStream)recordStream.getTracks().forEach(t=>t.stop());activeRecorder=null;if($('start-record'))$('start-record').disabled=false;toast(tr('No se pudo activar el micrófono. Puedes elegir un archivo de audio.','Microphone unavailable. You can choose an audio file.'))}}
+async function saveAudio(){if(activeRecorder){toast(tr('Detén la grabación primero','Stop recording first'));return}const blob=$('audio-file').files[0]||recordingBlob;if(!blob||!blob.size||!blob.type.startsWith('audio/')){toast(tr('Graba o selecciona un archivo de audio','Record or choose an audio file'));return}if(blob.size>20*1024*1024){toast(tr('El audio debe ser menor de 20 MB','Audio must be under 20 MB'));return}let target=$('audio-target').value,l=$('audio-lang').value;try{await putMedia({id:'audio-'+target+'-'+l,kind:'audio',target,lang:l,blob});recordingBlob=null;render();toast(tr('Audio guardado','Audio saved'))}catch{toast(tr('No se pudo guardar el audio','Could not save audio'))}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(b.id==='es'||b.id==='en'){changeLang(b.id);return}if(b.id==='side-calm'||b.id==='top-calm'){navTo('calm');return}if(d.go){navTo(d.go);return}if(d.category){navTo('category',d.category);return}if(d.learn){navTo('learn-detail',d.learn);return}if(d.routine){navTo('routine-detail',d.routine);return}if(d.item){chooseItem(d.item);return}if(d.fav){if(favs.has(d.fav))favs.delete(d.fav);else favs.add(d.fav);set('favs',[...favs]);render();return}if(d.lessonItem!==undefined){say(lessonItems(selected)[Number(d.lessonItem)].say);return}if(d.practice){page='quiz';selected=d.practice;quiz=null;nextQuestion();return}if(d.answer!==undefined){quiz.answer=Number(d.answer);if(quiz.answer===quiz.target)say(tr('¡Muy bien!', 'Great job!'));render();return}if(d.lessonBack!==undefined){navTo('learn-detail',selected);return}if(d.sign!==undefined){const s=signs[Number(d.sign)];say(tr(s[1],s[2]));return}if(d.step!==undefined){const n=Number(d.step),done=new Set(routineDone[selected]||[]);if(done.has(n))done.delete(n);else{done.add(n);const s=routines[selected].steps[n];say(tr(s[1],s[2]))}routineDone[selected]=[...done];set('routine',routineDone);render();return}if(d.removePhrase!==undefined){phrase.splice(Number(d.removePhrase),1);renderPhrase();return}if(d.delete){if(activeRecorder){toast(tr('Termina la grabación primero','Finish recording first'));return}if(confirm(tr('¿Eliminar este archivo personal?','Delete this personal file?')))try{await delMedia(d.delete)}catch{toast(tr('No se pudo eliminar','Could not delete'))}return}switch(d.action){case'toggle-mode':mode=!mode;set('mode',mode);renderPhrase();break;case'clear-phrase':phrase=[];renderPhrase();break;case'speak-phrase':say(phrase.map(x=>x[lang]).join(' '));break;case'toggle-calm':if(activeRecorder)return;calm=!calm;set('calm',calm);render();break;case'toggle-large':if(activeRecorder)return;large=!large;set('large',large);render();break;case'stop':stopSound();break;case'read-all':say(lessonItems(selected).map(x=>x.say).join('. '));break;case'quiz-speak':say(lessonItems(selected)[quiz.target].say);break;case'next-question':nextQuestion();break;case'reset-routine':routineDone[selected]=[];set('routine',routineDone);render();break;case'test-voice':say(tr('Hola, soy JERASI. Cada voz importa.','Hello, I am JERASI. Every voice matters.'));break;case'start-record':startRecording();break;case'stop-record':if(activeRecorder?.state==='recording')activeRecorder.stop();break;case'save-audio':saveAudio();break}});
+document.addEventListener('change',e=>{if(e.target.id==='rate'){rate=Number(e.target.value);set('rate',rate)}});
+document.addEventListener('submit',async e=>{if(!['photo-form','sign-form'].includes(e.target.id))return;e.preventDefault();if(activeRecorder){toast(tr('Termina la grabación primero','Finish recording first'));return}try{if(e.target.id==='photo-form'){const blob=$('photo-file').files[0],es=$('photo-es').value.trim(),en=$('photo-en').value.trim();if(!blob?.type.startsWith('image/')||!es||!en||blob.size>20*1024*1024)throw Error();await putMedia({id:'photo-'+Date.now()+'-'+Math.random().toString(36).slice(2),kind:'photo',es,en,blob})}else{const blob=$('sign-file').files[0],target=$('sign-target').value;if(!blob?.type.startsWith('video/')||blob.size>80*1024*1024)throw Error();await putMedia({id:'sign-'+target,kind:'sign',target,blob})}render();toast(tr('Archivo guardado','File saved'))}catch{toast(tr('No se pudo guardar. Revisa el tipo, tamaño y almacenamiento del archivo.','Could not save. Check the file type, size and storage.'))}});
+render();getMedia();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
 </body>
-
 </html>
